@@ -43,6 +43,22 @@ test.each([
   expect(container.querySelectorAll('.cell.player0')).toHaveLength(42 - moves.length);
 });
 
+test('declares a draw when the board fills with no winner', async () => {
+  const { container, play } = setup();
+  await play(
+    0, 0, 0, 0, 0,
+    1, 1, 1, 1, 1, 1,
+    2, 2, 2, 2, 2, 2,
+    3, 3, 3, 3, 3, 3,
+    0,
+    4, 4, 4, 4, 4, 4,
+    5, 5, 5, 5, 5, 5,
+    6, 6, 6, 6, 6, 6,
+  );
+  expect(container.querySelectorAll('.cell.player0')).toHaveLength(0);
+  expect(screen.getByText('Game is a draw!')).toBeInTheDocument();
+});
+
 test('reset clears the board', async () => {
   const { user, container, play } = setup();
   await play(0, 1, 0, 1, 0, 1, 0);

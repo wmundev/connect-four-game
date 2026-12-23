@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState } from 'react';
 import './Home.css';
 
 // Constants for the game
@@ -94,12 +94,12 @@ export const Home: React.FC = () => {
   };
 
   // Check for a draw
-  const checkDraw = (): boolean => {
-    return gameState.board[0].every(cell => cell !== EMPTY);
+  const checkDraw = (newGameBoard: number[][]): boolean => {
+    return newGameBoard[0].every(cell => cell !== EMPTY);
   };
 
   // Handle player move
-  const handleMove = useCallback((col: number) => {
+  const handleMove = (col: number) => {
     if (gameState.winner || gameState.isDraw || !isValidMove(col)) {
       return;
     }
@@ -111,7 +111,7 @@ export const Home: React.FC = () => {
     newBoard[row][col] = gameState.currentPlayer;
 
     const isWinner = checkWin(row, col, gameState.currentPlayer, newBoard);
-    const isDraw = !isWinner && checkDraw();
+    const isDraw = !isWinner && checkDraw(newBoard);
 
     setGameState({
       board: newBoard,
@@ -119,7 +119,7 @@ export const Home: React.FC = () => {
       winner: isWinner ? gameState.currentPlayer : null,
       isDraw
     });
-  }, [gameState]);
+  };
 
   // Reset game
   const resetGame = () => {
